@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindHaven | Wellness Guides</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --color-primary: #4678a8;
+      --color-primary-dark: #3a628a;
+      --color-bg: #f5faf8;
+      --color-hero: #f7f2e5;
+      --color-text: #0b283a;
+      --color-text-muted: #3d5a6e;
+      --color-white: #ffffff;
+      --color-accent-soft: #dcebe6;
+      --color-border: #d8e4df;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 14px;
+      --shadow-soft: 0 4px 20px rgba(11, 40, 58, 0.08);
+      --shadow-card: 0 8px 24px rgba(11, 40, 58, 0.06);
+      --shadow-btn: 0 4px 12px rgba(0, 0, 0, 0.12);
+      --ease-out: cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-fast: 0.2s var(--ease-out);
+      --transition-smooth: 0.3s var(--ease-out);
+      --space-xs: 8px;
+      --space-sm: 16px;
+      --space-md: 24px;
+      --space-lg: 40px;
+      --space-xl: 60px;
+      --max-width: 1200px;
+      --header-padding: 18px 8%;
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--color-bg);
+    }
+
+    body {
+      font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.65;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* PAGE BACKGROUND */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    body::before {
+      width: 340px;
+      height: 340px;
+      top: -100px;
+      left: -100px;
+      background: radial-gradient(circle, rgba(110, 180, 120, 0.14) 0%, transparent 72%);
+    }
+
+    body::after {
+      width: 340px;
+      height: 340px;
+      bottom: -100px;
+      right: -100px;
+      background: radial-gradient(circle, rgba(70, 120, 168, 0.12) 0%, transparent 72%);
+    }
+
+    html::before {
+      content: "";
+      position: fixed;
+      width: 480px;
+      height: 480px;
+      top: 35%;
+      right: -160px;
+      background: radial-gradient(circle, rgba(220, 235, 230, 0.45) 0%, transparent 70%);
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    /* HEADER */
+    .site-header {
+      background: var(--color-primary);
+      color: var(--color-white);
+      padding: var(--header-padding);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 16px rgba(11, 40, 58, 0.12);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-container img {
+      width: 45px;
+      height: 45px;
+      object-fit: contain;
+    }
+
+    .logo-container h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--color-white);
+      letter-spacing: -0.02em;
+    }
+
+    .navbar {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar li {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar a {
+      color: var(--color-white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast),
+        transform var(--transition-fast);
+    }
+
+    .navbar a:not(.get-started-btn).active,
+    .navbar a:not(.get-started-btn):hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .navbar .get-started-btn {
+      background: var(--color-white);
+      color: var(--color-primary);
+      padding: 10px 24px;
+      border-radius: 10px;
+      box-shadow: var(--shadow-btn);
+      margin-left: var(--space-xs);
+    }
+
+    .navbar .get-started-btn:hover {
+      background: #f8fbfa;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    /* MAIN */
+    main {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: var(--space-md) auto var(--space-lg);
+      padding: 0 8%;
+    }
+
+    .back-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: var(--space-md);
+    }
+
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--color-primary);
+      color: var(--color-white);
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition:
+        background-color var(--transition-smooth),
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast);
+    }
+
+    .back-button:hover {
+      background: var(--color-primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(70, 120, 168, 0.35);
+    }
+
+    .back-button-outline {
+      background: var(--color-white);
+      color: var(--color-primary);
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .back-button-outline:hover {
+      background: #f0f5f3;
+    }
+
+    /* HERO */
+    .page-hero {
+      background: linear-gradient(135deg, var(--color-hero) 0%, #f0ebe0 100%);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .page-hero-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .page-hero-text .label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--color-primary);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .page-hero-text h1 {
+      font-size: clamp(1.75rem, 4vw, 2.4rem);
+      font-weight: 700;
+      color: var(--color-text);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: var(--space-sm);
+    }
+
+    .page-hero-text p {
+      font-size: 1.05rem;
+      color: var(--color-text-muted);
+      max-width: 520px;
+    }
+
+    .page-hero-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .page-hero-image img {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+      filter: drop-shadow(0 12px 28px rgba(11, 40, 58, 0.12));
+    }
+
+    /* RESOURCES GRID */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-md);
+    }
+
+    .resource-box {
+      background: var(--color-white);
+      padding: var(--space-md);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(11, 40, 58, 0.06);
+      box-shadow: var(--shadow-card);
+      transition:
+        transform var(--transition-smooth),
+        box-shadow var(--transition-smooth),
+        border-color var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      height: 100%;
+    }
+
+    .resource-box:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(11, 40, 58, 0.1);
+      border-color: rgba(70, 120, 168, 0.2);
+    }
+
+    .resource-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--color-accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      font-size: 1.6rem;
+      margin-bottom: 14px;
+      transition: transform var(--transition-smooth);
+    }
+
+    .resource-box:hover .resource-icon {
+      transform: scale(1.05);
+    }
+
+    .resource-box h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--color-text);
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .resource-box p {
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      line-height: 1.55;
+      flex: 1;
+      margin-bottom: var(--space-sm);
+    }
+
+    .resource-link {
+      display: inline-flex;
+      align-items: center;
+      color: var(--color-primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      gap: 4px;
+      transition: gap var(--transition-fast), color var(--transition-fast);
+    }
+
+    .resource-box:hover .resource-link {
+      gap: 8px;
+      color: var(--color-primary-dark);
+    }
+
+    /* FOOTER */
+    .site-footer {
+      text-align: center;
+      background: var(--color-primary);
+      color: var(--color-white);
+      padding: var(--space-md) var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    .site-footer p {
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+
+    .site-footer p + p {
+      margin-top: 6px;
+      font-size: 0.875rem;
+      opacity: 0.85;
+    }
+
+    /* MOBILE */
+    @media (max-width: 900px) {
+      .site-header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .navbar {
+        margin-left: 0;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .navbar ul {
+        justify-content: center;
+      }
+
+      .navbar .get-started-btn {
+        margin-left: 0;
+      }
+
+      .page-hero {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+
+      .page-hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .resources-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="logo-container">
+      <span class="logo-icon">🌿</span>
+      <h1>MindHaven</h1>
+    </div>
+
+    <nav class="navbar" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="resources.html" class="active">Resources</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contacts.html">Contacts</a></li>
+        <li><a href="get-started.html" class="get-started-btn">Get Started</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="back-row">
+      <a href="resources.html" class="back-button">← Resources</a>
+      <a href="features.html" class="back-button back-button-outline">← Features</a>
+    </div>
+
+    <section class="page-hero">
+      <div class="page-hero-text">
+        <p class="label">Wellness Guides</p>
+        <h1>Trusted resources for your well-being</h1>
+        <p>
+          Explore helpful guides and external resources to support your mental
+          health, sleep, study habits, and daily wellness.
+        </p>
+      </div>
+      <div class="page-hero-image">
+        <img src="image.jpg.png" alt="Person relaxing in a cozy self-care setting" />
+      </div>
+    </section>
+
+    <section class="resources-grid" aria-label="Wellness guide links">
+      <a
+        href="https://mentalhealthph.org/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="resource-box"
+      >
+        <div class="resource-icon" aria-hidden="true">🌍</div>
+        <h3>Mental Health Support Philippines</h3>
+        <p>
+          Connect with local mental health resources and support services tailored
+          for the Philippine community. Learn about conditions, treatment options,
+          and professional help.
+        </p>
+        <span class="resource-link">Visit Resource →</span>
+      </a>
+
+      <a
+        href="https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="resource-box"
+      >
+        <div class="resource-icon" aria-hidden="true">🧠</div>
+        <h3>Understanding Your Mental Health</h3>
+        <p>
+          Learn from the National Institute of Mental Health about caring for your
+          mental health. Discover evidence-based information and self-care strategies.
+        </p>
+        <span class="resource-link">Visit Resource →</span>
+      </a>
+
+      <a
+        href="https://www.healthline.com/health/healthy-sleep/fall-asleep-fast"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="resource-box"
+      >
+        <div class="resource-icon" aria-hidden="true">😴</div>
+        <h3>Better Sleep for Better Health</h3>
+        <p>
+          Improve your sleep with practical, science-backed tips. Sleep is essential
+          for mental wellness — learn how to rest better and wake up refreshed.
+        </p>
+        <span class="resource-link">Visit Resource →</span>
+      </a>
+
+      <a
+        href="https://www.healthassured.org/blog/looking-after-your-mental-health-while-studying/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="resource-box"
+      >
+        <div class="resource-icon" aria-hidden="true">📚</div>
+        <h3>Student Mental Health Guide</h3>
+        <p>
+          Navigate academic pressure while protecting your mental health. Practical
+          advice for managing stress, balance, and healthy habits while studying.
+        </p>
+        <span class="resource-link">Visit Resource →</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 MindHaven. All rights reserved.</p>
+    <p>Promoting Good Health and Well-being (SDG 3)</p>
+  </footer>
+
+</body>
+</html>

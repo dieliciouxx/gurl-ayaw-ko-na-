@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindHaven | Features</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --color-primary: #4678a8;
+      --color-primary-dark: #3a628a;
+      --color-bg: #f5faf8;
+      --color-hero: #f7f2e5;
+      --color-text: #0b283a;
+      --color-text-muted: #3d5a6e;
+      --color-white: #ffffff;
+      --color-accent-soft: #dcebe6;
+      --color-border: #d8e4df;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 14px;
+      --shadow-soft: 0 4px 20px rgba(11, 40, 58, 0.08);
+      --shadow-card: 0 8px 24px rgba(11, 40, 58, 0.06);
+      --shadow-btn: 0 4px 12px rgba(0, 0, 0, 0.12);
+      --ease-out: cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-fast: 0.2s var(--ease-out);
+      --transition-smooth: 0.3s var(--ease-out);
+      --space-xs: 8px;
+      --space-sm: 16px;
+      --space-md: 24px;
+      --space-lg: 40px;
+      --space-xl: 60px;
+      --max-width: 1200px;
+      --header-padding: 18px 8%;
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--color-bg);
+    }
+
+    body {
+      font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.65;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* PAGE BACKGROUND */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    body::before {
+      width: 340px;
+      height: 340px;
+      top: -100px;
+      left: -100px;
+      background: radial-gradient(circle, rgba(110, 180, 120, 0.14) 0%, transparent 72%);
+    }
+
+    body::after {
+      width: 340px;
+      height: 340px;
+      bottom: -100px;
+      right: -100px;
+      background: radial-gradient(circle, rgba(70, 120, 168, 0.12) 0%, transparent 72%);
+    }
+
+    html::before {
+      content: "";
+      position: fixed;
+      width: 480px;
+      height: 480px;
+      top: 35%;
+      right: -160px;
+      background: radial-gradient(circle, rgba(220, 235, 230, 0.45) 0%, transparent 70%);
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    /* HEADER */
+    .site-header {
+      background: var(--color-primary);
+      color: var(--color-white);
+      padding: var(--header-padding);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 16px rgba(11, 40, 58, 0.12);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-container img {
+      width: 45px;
+      height: 45px;
+      object-fit: contain;
+    }
+
+    .logo-container h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--color-white);
+      letter-spacing: -0.02em;
+    }
+
+    .navbar {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar li {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar a {
+      color: var(--color-white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast),
+        transform var(--transition-fast);
+    }
+
+    .navbar a:not(.get-started-btn).active,
+    .navbar a:not(.get-started-btn):hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .navbar .get-started-btn {
+      background: var(--color-white);
+      color: var(--color-primary);
+      padding: 10px 24px;
+      border-radius: 10px;
+      box-shadow: var(--shadow-btn);
+      margin-left: var(--space-xs);
+    }
+
+    .navbar .get-started-btn:hover {
+      background: #f8fbfa;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    /* MAIN */
+    main {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: var(--space-md) auto var(--space-lg);
+      padding: 0 8%;
+    }
+
+    /* PAGE HERO */
+    .page-hero {
+      background: linear-gradient(135deg, var(--color-hero) 0%, #f0ebe0 100%);
+      padding: var(--space-xl) var(--space-lg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: var(--space-xl);
+    }
+
+    .page-hero h1 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: var(--space-sm);
+    }
+
+    .page-hero h1 span {
+      color: var(--color-primary);
+      display: block;
+    }
+
+    .page-hero p {
+      color: var(--color-text-muted);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin-bottom: var(--space-md);
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--color-primary);
+      color: var(--color-white);
+      padding: 14px 24px;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition:
+        background-color var(--transition-smooth),
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast);
+    }
+
+    .btn:hover {
+      background: var(--color-primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(70, 120, 168, 0.35);
+    }
+
+    .btn-secondary {
+      background: var(--color-white);
+      color: var(--color-primary);
+      border: 1px solid var(--color-border);
+    }
+
+    .btn-secondary:hover {
+      background: #f0f5f3;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* FEATURES SECTION */
+    .features-section {
+      scroll-margin-top: 100px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-header h2 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--color-text-muted);
+      font-size: 1rem;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .features-layout {
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+
+    .cards {
+      flex: 3;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-md);
+      min-width: 0;
+    }
+
+    .feature-card {
+      background: var(--color-white);
+      padding: var(--space-md);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(11, 40, 58, 0.05);
+      display: flex;
+      flex-direction: column;
+      transition:
+        transform var(--transition-smooth),
+        box-shadow var(--transition-smooth),
+        border-color var(--transition-smooth);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(11, 40, 58, 0.1);
+      border-color: rgba(70, 120, 168, 0.15);
+    }
+
+    .feature-card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--color-text);
+    }
+
+    .feature-card > p {
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .icon-placeholder {
+      width: 48px;
+      height: 48px;
+      background: var(--color-accent-soft);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      font-size: 1.3rem;
+      transition: transform var(--transition-smooth);
+    }
+
+    .feature-card:hover .icon-placeholder {
+      transform: scale(1.05);
+    }
+
+    .learn-more {
+      color: var(--color-primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: var(--space-sm);
+      text-decoration: none;
+      transition:
+        color var(--transition-fast),
+        gap var(--transition-fast);
+    }
+
+    .learn-more:hover {
+      color: var(--color-primary-dark);
+      gap: 8px;
+    }
+
+    /* IMPACT SIDEBAR */
+    .impact {
+      flex: 1;
+      min-width: 260px;
+      background: var(--color-white);
+      padding: var(--space-md);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(11, 40, 58, 0.06);
+      box-shadow: var(--shadow-card);
+      position: sticky;
+      top: 100px;
+    }
+
+    .impact h2 {
+      color: var(--color-primary);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: var(--space-md);
+      letter-spacing: -0.02em;
+      padding-bottom: var(--space-sm);
+      border-bottom: 2px solid var(--color-accent-soft);
+    }
+
+    .impact-item {
+      margin-bottom: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--color-border);
+      transition: padding-left var(--transition-fast);
+    }
+
+    .impact-item:hover {
+      padding-left: 6px;
+    }
+
+    .impact-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .impact-item h4 {
+      color: var(--color-text);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .impact-item p {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      line-height: 1.5;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      text-align: center;
+      background: var(--color-primary);
+      color: var(--color-white);
+      padding: var(--space-md) var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    .site-footer p {
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+
+    .site-footer p + p {
+      margin-top: 6px;
+      font-size: 0.875rem;
+      opacity: 0.85;
+    }
+
+    /* MOBILE */
+    @media (max-width: 900px) {
+      .site-header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .navbar {
+        margin-left: 0;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .navbar ul {
+        justify-content: center;
+      }
+
+      .navbar .get-started-btn {
+        margin-left: 0;
+      }
+
+      .page-hero {
+        text-align: center;
+      }
+
+      .page-hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .features-layout {
+        flex-direction: column;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .impact {
+        position: static;
+        min-width: unset;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="logo-container">
+      <span class="logo-icon">🌿</span>
+      <h1>MindHaven</h1>
+    </div>
+
+    <nav class="navbar" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="features.html" class="active">Features</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contacts.html">Contacts</a></li>
+        <li><a href="get-started.html" class="get-started-btn">Get Started</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <h1>Everything you need <span>for a better you.</span></h1>
+      <p>Tools for mental wellness, reflection, and growth — all in one caring place.</p>
+      <div class="hero-buttons">
+        <a href="#features" class="btn">Discover Features</a>
+        <a href="learnmore.html" class="btn btn-secondary">Learn More</a>
+      </div>
+    </section>
+
+    <section class="features-section" id="features">
+      <div class="section-header">
+        <h2>Explore Our Features</h2>
+        <p>Choose a tool below to learn more about how MindHaven supports your well-being.</p>
+      </div>
+
+      <div class="features-layout">
+        <div class="cards">
+          <article class="feature-card">
+            <div class="icon-placeholder" aria-hidden="true">📝</div>
+            <h3>Anonymous Journal</h3>
+            <p>Write your thoughts safely and keep private notes in one secure space.</p>
+            <a href="private-journal.html" class="learn-more">Learn more →</a>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-placeholder" aria-hidden="true">🤝</div>
+            <h3>Support Resources</h3>
+            <p>Wellness resources, self-care guides, and support materials whenever you need them.</p>
+            <a href="resources.html" class="learn-more">Learn more →</a>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-placeholder" aria-hidden="true">🔥</div>
+            <h3>Wellness Streak</h3>
+            <p>Check in daily and build a streak that celebrates consistent self-care.</p>
+            <a href="streak-system.html" class="learn-more">Learn more →</a>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-placeholder" aria-hidden="true">😊</div>
+            <h3>Mood Tracker</h3>
+            <p>Track your emotions over time and notice patterns in how you feel.</p>
+            <a href="mood-tracker.html" class="learn-more">Learn more →</a>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-placeholder" aria-hidden="true">🌿</div>
+          <h3>Wellness Guides</h3>
+          <p>Practical self-care tips for managing stress, anxiety, and daily well-being.</p>
+          <a href="wellness.html" class="learn-more">Learn more →</a>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-placeholder" aria-hidden="true">💭</div>
+            <h3>Feedback Hub</h3>
+            <p>Share your suggestions to help us grow and support more people.</p>
+            <a href="feedback-hub.html" class="learn-more">Learn more →</a>
+          </article>
+        </div>
+
+        <aside class="impact" aria-label="Our impact">
+          <h2>Our Impact</h2>
+
+          <div class="impact-item">
+            <h4>A Caring Community</h4>
+            <p>Building a safe space where everyone belongs.</p>
+          </div>
+
+          <div class="impact-item">
+            <h4>Your Privacy, Always</h4>
+            <p>We protect your identity and personal data.</p>
+          </div>
+
+          <div class="impact-item">
+            <h4>Better You, Better World</h4>
+            <p>Small steps support your well-being and a brighter future.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 MindHaven. All rights reserved.</p>
+    <p>Promoting Good Health and Well-being (SDG 3)</p>
+  </footer>
+
+</body>
+</html>
